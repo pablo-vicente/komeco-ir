@@ -46,6 +46,11 @@ class MainActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         ir = getSystemService(Context.CONSUMER_IR_SERVICE) as ConsumerIrManager
+        getPreferences(MODE_PRIVATE).let { p ->
+            ac.power = p.getBoolean("power", false); ac.mode = p.getInt("mode", 0); ac.fan = p.getInt("fan", 0)
+            ac.temp = p.getInt("temp", 24).coerceIn(17, 30); ac.swing = p.getBoolean("swing", false)
+            ac.turbo = p.getBoolean("turbo", false); ac.light = p.getBoolean("light", true)
+        }
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(24), dp(20), dp(24)) }
 
         root.addView(TextView(this).apply { text = "Ar-condicionado"; textSize = 24f; typeface = Typeface.DEFAULT_BOLD })
@@ -96,6 +101,8 @@ class MainActivity : Activity() {
     }
 
     private fun refresh() {
+        getPreferences(MODE_PRIVATE).edit().putBoolean("power", ac.power).putInt("mode", ac.mode).putInt("fan", ac.fan)
+            .putInt("temp", ac.temp).putBoolean("swing", ac.swing).putBoolean("turbo", ac.turbo).putBoolean("light", ac.light).apply()
         tempView.text = "${ac.temp}°C"
         status.text = if (ac.power) "Ligado" else "Desligado"
         power.text = if (ac.power) "DESLIGAR" else "LIGAR"

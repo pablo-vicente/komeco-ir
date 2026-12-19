@@ -21,9 +21,9 @@ Usa o protocolo IR **Coolix**, com timings baseados no projeto [IRremoteESP8266]
 
 ## Limitações
 - O app não lê o estado do ar-condicionado. Se Swing, Turbo ou Display saírem de sincronia, toque de novo.
-- O app não guarda o estado ao fechar. Reabre em 24 °C, Frio, Auto.
+- O app guarda o último estado enviado e o restaura ao abrir. Se alguém usar o controle original ou o ar for religado, o app não sabe.
 - O modo Calor foi removido, pois o aparelho do autor não o tem.
-- O APK é assinado com a chave de debug, só para uso pessoal.
+- O APK é assinado com a chave de debug (o Play Protect avisa; só a Play Store remove o aviso).
 
 ## Compilar
 Requer JDK 17, Android SDK 34 e Gradle 8.9. Abra a pasta no Android Studio ou rode `gradle assembleRelease`. O APK sai em `app/build/outputs/apk/release/`.

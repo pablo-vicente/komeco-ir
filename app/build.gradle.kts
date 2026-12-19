@@ -9,8 +9,8 @@ android {
         applicationId = "br.komeco.ir"
         minSdk = 21
         targetSdk = 34
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 3
+        versionName = "1.2"
     }
     // release assinado com a chave debug: instala direto no celular
     buildTypes { release { signingConfig = signingConfigs.getByName("debug") } }
